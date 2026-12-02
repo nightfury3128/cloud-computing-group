@@ -1,0 +1,9 @@
+{
+  "category": "GROCERY STAPLE",
+  "training_dates_2018": 34,
+  "test_dates_2019": 34,
+  "near_holiday_definition": "Within 3 calendar days, either side",
+  "holiday_mae_reduction_vs_calendar": 0.5015054707335196,
+  "source": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+  "limitations": "Selected weeks only; small sample; category units may include different package sizes; observed sales are a proxy for demand; holiday associations do not establish causation."
+}

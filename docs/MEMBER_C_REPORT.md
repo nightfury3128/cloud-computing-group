@@ -110,3 +110,11 @@ These figures describe a scenario, not verified savings. They assume
 equivalent products are available and that customers are willing to
 switch. Package sizes, quality, availability, and customer preferences
 were not matched. Returns and nonpositive purchases were excluded.
+
+## References
+U.S. Office of Personnel Management. (n.d.). Federal holidays:
+2018 and 2019 holiday schedules.
+https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+
+Thanksgiving and Christmas dates were manually transcribed into
+data/external/holidays.csv.

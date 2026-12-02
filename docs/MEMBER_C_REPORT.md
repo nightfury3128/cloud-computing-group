@@ -88,3 +88,25 @@ have not been evaluated. The analysis excludes less common
 categories outside the selected top 40.
 
 ![Strongest category rules](figures/basket_top_rules.png)
+
+## Private-Label Savings Scenario
+
+We explored a hypothetical scenario in which comparable national-brand
+purchases could be replaced by private-label products at a 22% discount.
+This percentage is an illustrative assumption, not a discount measured
+from the dataset.
+
+Positive national-brand purchase spending totaled $226,352.74, while
+positive private-label spending totaled $92,267.44. Applying the assumed
+discount to all national-brand spending produced hypothetical savings
+of $49,797.60.
+
+For household 10, national-brand spending was $672.95. A complete switch
+under the same assumption would produce potential savings of $148.05.
+Its private-label spending was $65.18; the hypothetical equivalent
+national-brand cost would be $83.56, a difference of $18.38.
+
+These figures describe a scenario, not verified savings. They assume
+equivalent products are available and that customers are willing to
+switch. Package sizes, quality, availability, and customer preferences
+were not matched. Returns and nonpositive purchases were excluded.

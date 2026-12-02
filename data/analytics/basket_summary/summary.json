@@ -1,0 +1,12 @@
+{
+  "input_transaction_lines": 84609,
+  "positive_purchase_lines": 84233,
+  "positive_lines_excluded_missing_category": 0,
+  "baskets_analyzed": 8201,
+  "categories_analyzed": 40,
+  "minimum_support": 0.02,
+  "minimum_confidence": 0.2,
+  "minimum_lift": 1.1,
+  "rules_found": 261,
+  "households_with_recommendations": 271
+}

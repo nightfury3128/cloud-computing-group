@@ -1,0 +1,9 @@
+{
+  "predicted_clv_usd": 647.64,
+  "horizon_months": null,
+  "model": "Linear Regression",
+  "as_of": "2018-12-31",
+  "target_period": "Selected Aug-Dec 2019 windows only",
+  "evaluation_group": "training",
+  "note": "Retrospective customer-value estimate; not full lifetime value"
+}

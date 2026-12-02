@@ -1,0 +1,11 @@
+{
+  "selected_model": "Linear Regression",
+  "eligible_households": 335,
+  "training_households": 268,
+  "test_households": 67,
+  "test_mae": 167.2071950769264,
+  "test_rmse": 226.94597668948722,
+  "baseline_mae": 160.01044776119403,
+  "baseline_rmse": 226.229991862066,
+  "target": "Net spending in selected Aug-Dec 2019 windows"
+}

@@ -51,3 +51,40 @@ selected 2019 windows; it does not establish that the household
 stopped shopping.
 
 ![CLV predictions for held-out households](figures/clv_actual_vs_predicted.png)
+
+## Basket Analysis and Recommendations
+
+We analyzed 8,201 shopping baskets using 84,233 positive purchase
+lines from the permitted 2018 and 2019 transaction windows. Returns
+and nonpositive spending or unit records were excluded.
+
+We used the 40 most frequently purchased commodity categories.
+Apriori identified frequent category pairs, and association rules
+were retained when support was at least 2%, confidence was at least
+20%, and lift was at least 1.10. This produced 261 directional rules.
+
+One strong relationship was between beef and sausage. These
+categories appeared together in 231 baskets. The beef-to-sausage
+rule had 23.7% confidence and a lift of 3.39. Canned goods and dry
+goods appeared together in 556 baskets, with 44.9% confidence for
+the canned-goods-to-dry-goods rule and a lift of 2.81.
+
+Retailers could use these patterns to test relevant product
+suggestions or paired promotions. They should evaluate whether
+these actions actually improve customer experience or sales.
+
+The recommendation process used each household's recorded category
+history to suggest categories it had not purchased in the selected
+windows. A popular real product represented each suggested
+category. Overall, 271 households received recommendations.
+
+For household 10, the system suggested product 85894 in the
+BEVERAGE - WATER category based on its beef purchase history.
+The supporting category rule had 22.2% confidence and a lift of 1.81.
+
+These are retrospective suggestions based on combined 2018–2019
+history. Future recommendation accuracy and promotion effectiveness
+have not been evaluated. The analysis excludes less common
+categories outside the selected top 40.
+
+![Strongest category rules](figures/basket_top_rules.png)

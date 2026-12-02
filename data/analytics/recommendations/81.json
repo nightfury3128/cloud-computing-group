@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "product_num": 98933,
+      "label": "HOUSEHOLD",
+      "reason": "Previously purchased PERSONAL CARE. Historical category rule: confidence 51.9%, lift 2.09. Product chosen by category popularity."
+    },
+    {
+      "product_num": 90475,
+      "label": "CANNED GOODS",
+      "reason": "Previously purchased PERSONAL CARE. Historical category rule: confidence 23.8%, lift 1.57. Product chosen by category popularity."
+    },
+    {
+      "product_num": 277874,
+      "label": "DRY GOODS",
+      "reason": "Previously purchased PERSONAL CARE. Historical category rule: confidence 24.8%, lift 1.55. Product chosen by category popularity."
+    },
+    {
+      "product_num": 72602,
+      "label": "BAKERY",
+      "reason": "Previously purchased PERSONAL CARE. Historical category rule: confidence 42.1%, lift 1.40. Product chosen by category popularity."
+    },
+    {
+      "product_num": 635865,
+      "label": "FROZEN FOOD",
+      "reason": "Previously purchased PERSONAL CARE. Historical category rule: confidence 42.7%, lift 1.39. Product chosen by category popularity."
+    },
+    {
+      "product_num": 84775,
+      "label": "DAIRY",
+      "reason": "Previously purchased PERSONAL CARE. Historical category rule: confidence 55.2%, lift 1.37. Product chosen by category popularity."
+    }
+  ],
+  "method": "Commodity association rules",
+  "data_period": "Selected Aug-Dec windows, 2018 and 2019",
+  "note": "Retrospective suggestions; future purchase accuracy has not been evaluated."
+}

@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "product_num": 102660,
+      "label": "MEAT - OTHER",
+      "reason": "Previously purchased MEAT - SAUSAGE. Historical category rule: confidence 37.4%, lift 3.21. Product chosen by category popularity."
+    },
+    {
+      "product_num": 5290802,
+      "label": "DELI",
+      "reason": "Previously purchased MEAT - SAUSAGE. Historical category rule: confidence 32.0%, lift 2.70. Product chosen by category popularity."
+    },
+    {
+      "product_num": 277874,
+      "label": "DRY GOODS",
+      "reason": "Previously purchased MEAT - SAUSAGE. Historical category rule: confidence 43.2%, lift 2.70. Product chosen by category popularity."
+    },
+    {
+      "product_num": 90475,
+      "label": "CANNED GOODS",
+      "reason": "Previously purchased MEAT - SAUSAGE. Historical category rule: confidence 38.3%, lift 2.54. Product chosen by category popularity."
+    }
+  ],
+  "method": "Commodity association rules",
+  "data_period": "Selected Aug-Dec windows, 2018 and 2019",
+  "note": "Retrospective suggestions; future purchase accuracy has not been evaluated."
+}

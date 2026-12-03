@@ -1,0 +1,3 @@
+# Extra packages for the analysis scripts (not needed by the web app).
+# Install with: pip install -r requirements.txt -r analysis/requirements.txt
+matplotlib>=3.7

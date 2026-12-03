@@ -59,14 +59,14 @@ After filtering, only **2018 and 2019** remain. The raw data ends on 2020-08-15,
 
 These rows are kept and not flagged, because the data doesn't say why they exist:
 
-| | Rows | Possible meaning |
-|---|---|---|
-| `SPEND < 0` | 71 | Refunds or returns |
-| `SPEND = 0` | 304 | Free items, coupons, promotions (almost all have `UNITS = 1`) |
-| `UNITS < 0` | 42 | Returns |
-| `UNITS = 0` | 9 | Unclear |
+| | Rows |
+|---|---|
+| `SPEND < 0` | 71 |
+| `SPEND = 0` | 304 (294 of them with `UNITS = 1`) |
+| `UNITS < 0` | 42 |
+| `UNITS = 0` | 9 |
 
-Decide in your own analysis whether to drop them, and write the rule in the report. For example: keep them when summing revenue, drop them for basket analysis and purchase counts.
+Decide in your own analysis whether to drop them, and write the rule in the report. For example: keep them when summing spend, drop them for basket analysis and purchase counts.
 
 ### Missing household demographics
 

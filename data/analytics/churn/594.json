@@ -1,0 +1,15 @@
+{
+  "score": 0.167,
+  "label": "low_risk",
+  "as_of": "2019-12-31",
+  "model": "rule-based-churn-v1",
+  "features": {
+    "windows_active": 5,
+    "last_active_window": 9,
+    "windows_since_last": 1,
+    "active_windows_this_year": 3,
+    "active_windows_last_year": 2,
+    "spend_this_year": 86.83,
+    "spend_last_year": 27.98
+  }
+}

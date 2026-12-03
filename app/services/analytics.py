@@ -64,3 +64,36 @@ def available_kinds() -> dict[str, int]:
         d = root / kind
         out[kind] = sum(1 for _ in d.glob("*.json")) if d.exists() else 0
     return out
+
+
+def load_churn_summary() -> list[dict] | None:
+    """All households' churn results from data/analytics/churn_summary.csv
+    (written by analysis/churn.py), or None if the file isn't there yet.
+
+    HSHD_NUM becomes int, label stays text, every other column becomes float
+    when it parses as a number. Extra columns are kept as-is."""
+    import csv
+
+    path = _root() / "churn_summary.csv"
+    if not path.exists():
+        return None
+    rows = []
+    try:
+        with path.open(newline="", encoding="utf-8") as fh:
+            for raw in csv.DictReader(fh):
+                row: dict = {}
+                for key, value in raw.items():
+                    if key == "HSHD_NUM":
+                        row[key] = int(float(value))
+                    elif key == "label":
+                        row[key] = value
+                    else:
+                        try:
+                            row[key] = float(value)
+                        except (TypeError, ValueError):
+                            row[key] = value
+                rows.append(row)
+    except Exception as e:  # noqa: BLE001
+        current_app.logger.warning("churn_summary.csv parse failed: %s", e)
+        return None
+    return rows

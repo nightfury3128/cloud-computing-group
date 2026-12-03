@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
+{% set labels = {"year": "Year", "region": "Store region", "department": "Department", "loyalty": "Loyalty card"} %}
 <header class="page-head">
   <div>
     <h1>Retail analytics overview</h1>
-    <p class="muted">Live metrics from Azure SQL. Returns and negative-spend lines are
-    included in totals (count &amp; spend); exclude them in analysis as needed.</p>
+    <p class="muted">Live metrics from Azure SQL for the last 7 days of Aug–Dec. Returns and
+    negative-spend lines are included in spend totals.</p>
   </div>
   <form class="search-inline" method="post" action="{{ url_for('household.search_submit') }}" role="search">
     <input name="hshd_num" placeholder="Search HSHD_NUM…" inputmode="numeric" pattern="[0-9]+" aria-label="HSHD_NUM">
@@ -13,85 +14,175 @@
   </form>
 </header>
 
+<form class="filters" method="get" action="{{ url_for('dashboard.home') }}" aria-label="Dashboard filters">
+  {% for key in ["year", "region", "department", "loyalty"] %}
+  <label class="filter">
+    <span>{{ labels[key] }}</span>
+    <select name="{{ key }}">
+      <option value="">All</option>
+      {% for v in options[key] %}
+      <option value="{{ v }}" {% if filters[key] == v %}selected{% endif %}>
+        {% if key == "loyalty" %}{{ "Member (Y)" if v == "Y" else ("Non-member (N)" if v == "N" else v) }}{% elif key == "region" %}{{ v|title }}{% else %}{{ v }}{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <div class="filter-actions">
+    <button class="btn btn-primary" type="submit">Apply</button>
+    {% if active %}<a class="btn btn-ghost" href="{{ url_for('dashboard.home') }}">Reset</a>{% endif %}
+  </div>
+</form>
+{% if rejected %}
+<p class="notice">Ignored unknown value for: {{ rejected|map("title")|join(", ") }}. Showing all values for those filters.</p>
+{% endif %}
+
 <section class="kpis">
   <article class="kpi">
-    <div class="kpi-label">Households</div>
-    <div class="kpi-value">{{ "{:,}".format(totals.households) }}</div>
-    <div class="kpi-sub">unique HSHD_NUMs loaded</div>
-  </article>
-  <article class="kpi">
-    <div class="kpi-label">Transactions</div>
-    <div class="kpi-value">{{ "{:,}".format(totals.transactions) }}</div>
-    <div class="kpi-sub">line items, incl. returns</div>
-  </article>
-  <article class="kpi">
-    <div class="kpi-label">Products</div>
-    <div class="kpi-value">{{ "{:,}".format(totals.products) }}</div>
-    <div class="kpi-sub">catalogue size</div>
-  </article>
-  <article class="kpi">
-    <div class="kpi-label">Baskets</div>
-    <div class="kpi-value">{{ "{:,}".format(totals.baskets) }}</div>
-    <div class="kpi-sub">distinct BASKET_NUM</div>
-  </article>
-  <article class="kpi kpi-wide">
     <div class="kpi-label">Total spend</div>
-    <div class="kpi-value">${{ "{:,.2f}".format(totals.total_spend) }}</div>
-    <div class="kpi-sub">net of returns (SPEND&lt;0 kept per README)</div>
+    <div class="kpi-value">${{ "{:,.0f}".format(kpis.spend) }}</div>
+    <div class="kpi-sub">net of returns</div>
+  </article>
+  <article class="kpi">
+    <div class="kpi-label">Households</div>
+    <div class="kpi-value">{{ "{:,}".format(kpis.households) }}</div>
+    <div class="kpi-sub">with at least one purchase</div>
+  </article>
+  <article class="kpi">
+    <div class="kpi-label">Spend per household</div>
+    <div class="kpi-value">${{ "{:,.0f}".format(kpis.per_household) }}</div>
+    <div class="kpi-sub">across the selected weeks</div>
+  </article>
+  <article class="kpi">
+    <div class="kpi-label">Avg basket</div>
+    <div class="kpi-value">${{ "{:,.2f}".format(kpis.per_basket) }}</div>
+    <div class="kpi-sub">{{ "{:,}".format(kpis.baskets) }} baskets</div>
   </article>
 </section>
+
+{# ---------------- 1. Spending trends ---------------- #}
+<article class="card">
+  <header><h2>Spending trends</h2><span class="muted small">Spend per month, same 7-day window each year</span></header>
+  {% if trend.takeaway %}<p class="takeaway">{{ trend.takeaway }}</p>{% endif %}
+  {% if trend.series %}
+  <div class="chart-wrap"><canvas id="chartTrend" role="img" aria-label="Spend by month and year"></canvas></div>
+  <details class="table-view"><summary>Show table</summary>
+    <table class="table compact">
+      <thead><tr><th>Month</th>{% for y in trend.years %}<th class="num">{{ y }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in trend.table %}
+        <tr><td>{{ r.month }}</td>{% for y in trend.years %}<td class="num">{% if r[y|string] is not none %}${{ "{:,.2f}".format(r[y|string]) }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% else %}<p class="empty">No transactions match these filters.</p>{% endif %}
+</article>
 
 <section class="grid-2">
+  {# ---------------- 2. Demographics ---------------- #}
   <article class="card">
-    <header><h2>Spend by year</h2></header>
-    <div class="chart-wrap"><canvas id="chartYear" height="220"></canvas></div>
-    <table class="table compact">
-      <thead><tr><th>Year</th><th class="num">Lines</th><th class="num">Spend</th></tr></thead>
-      <tbody>
-        {% for r in by_year %}
-        <tr>
-          <td>{{ r.year }}</td>
-          <td class="num">{{ "{:,}".format(r.lines) }}</td>
-          <td class="num">${{ "{:,.2f}".format(r.spend) }}</td>
-        </tr>
-        {% else %}
-        <tr><td colspan="3" class="muted">No transactions yet.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <header>
+      <h2>Who spends the most</h2>
+      <label class="inline-select"><span class="sr-only">Group households by</span>
+        <select id="demoDim">
+          {% for key, d in demo.items() %}<option value="{{ key }}">{{ d.title }}</option>{% endfor %}
+        </select>
+      </label>
+    </header>
+    <p class="takeaway" id="demoTakeaway">{{ demo.income.takeaway or "Not enough households in these filters to compare groups." }}</p>
+    <div class="chart-wrap"><canvas id="chartDemo" role="img" aria-label="Spend per household by group"></canvas></div>
+    <p class="muted small">Spend per household. Groups under 10 households are shown but not used in the takeaway; gray bars are households without that information.</p>
+    <details class="table-view"><summary>Show table</summary>
+      <table class="table compact" id="demoTable">
+        <thead><tr><th>Group</th><th class="num">Households</th><th class="num">Spend / household</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
   </article>
 
+  {# ---------------- 3. Brand preference ---------------- #}
   <article class="card">
-    <header><h2>Top departments by spend</h2></header>
-    <div class="chart-wrap"><canvas id="chartDept" height="220"></canvas></div>
-    <table class="table compact">
-      <thead><tr><th>Department</th><th class="num">Spend</th></tr></thead>
-      <tbody>
-        {% for r in by_dept %}
-        <tr>
-          <td>{{ r.department or "— (unknown)" }}</td>
-          <td class="num">${{ "{:,.2f}".format(r.spend) }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <header><h2>Brand preference by income</h2>
+      {% if brand.overall.has_spend %}<span class="muted small">Private label {{ "{:.0%}".format(brand.overall.private_share) }} · Organic {{ "{:.1%}".format(brand.overall.organic_share) }}</span>{% endif %}</header>
+    {% if brand.takeaway %}<p class="takeaway">{{ brand.takeaway }}</p>{% endif %}
+    <h3>Private-label share of spend</h3>
+    <div class="chart-wrap chart-sm"><canvas id="chartPrivate" role="img" aria-label="Private-label share by income"></canvas></div>
+    <h3>Natural / organic share of spend</h3>
+    <div class="chart-wrap chart-sm"><canvas id="chartOrganic" role="img" aria-label="Organic share by income"></canvas></div>
+    <details class="table-view"><summary>Show table</summary>
+      <table class="table compact">
+        <thead><tr><th>Income</th><th class="num">Households</th><th class="num">Private label</th><th class="num">Organic</th></tr></thead>
+        <tbody>
+          {% for g in brand.groups %}
+          <tr><td>{{ g.group }}</td><td class="num">{{ g.households }}</td>
+              <td class="num">{{ "{:.1%}".format(g.private_share) }}</td><td class="num">{{ "{:.1%}".format(g.organic_share) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
   </article>
 </section>
 
+{# ---------------- 4. Churn KPIs ---------------- #}
 <article class="card">
-  <header><h2>Monthly spend trend</h2></header>
-  <div class="chart-wrap"><canvas id="chartMonth" height="200"></canvas></div>
+  <header><h2>Churn risk</h2>
+    <span class="muted small">Scored per household{% if churn and churn.as_of %} as of {{ churn.as_of }}{% endif %} · Year and department filters don't apply</span></header>
+  <p class="muted small section-note">Region here means each household's main store region (where most of its purchases are), so household counts can differ slightly from the sections above, which count every purchase by its store's region.</p>
+  {% if churn is none %}
+  <p class="empty">Churn results aren't available yet (run <code>analysis/churn.py</code>).</p>
+  {% elif churn.total == 0 %}
+  <p class="empty">No scored households match these filters.</p>
+  {% else %}
+  {% if churn.takeaway %}<p class="takeaway">{{ churn.takeaway }}</p>{% endif %}
+  <div class="churn-tiles">
+    {% for c in churn.counts %}
+    <div class="churn-tile">
+      <div class="kpi-label">{{ c.label|replace("_", " ") }}</div>
+      <div class="kpi-value">{{ c.households }}</div>
+      <div class="kpi-sub">{{ "{:.0%}".format(c.households / churn.total) }} of {{ churn.total }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Lost or at risk, by main store region</h3>
+      <div class="chart-wrap chart-sm"><canvas id="chartRisk" role="img" aria-label="Churn risk by region"></canvas></div>
+    </div>
+    <div>
+      <h3>Spend, same weeks last year vs this year</h3>
+      <table class="table compact">
+        <thead><tr><th>Group</th><th class="num">Households</th><th class="num">Last year</th><th class="num">This year</th><th class="num">Change</th></tr></thead>
+        <tbody>
+          {% for name, g in [("High / medium risk", churn.at_risk), ("Low risk", churn.stable)] %}
+          <tr><td>{{ name }}</td><td class="num">{{ g.households }}</td>
+              <td class="num">${{ "{:,.0f}".format(g.before) }}</td><td class="num">${{ "{:,.0f}".format(g.after) }}</td>
+              <td class="num">{% if g.change is not none %}{{ "{:+.0%}".format(g.change) }}{% else %}—{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <details class="table-view"><summary>Show region table</summary>
+        <table class="table compact">
+          <thead><tr><th>Region</th><th class="num">Lost / at risk</th><th class="num">Households</th><th class="num">Rate</th></tr></thead>
+          <tbody>
+            {% for r in churn.regions %}
+            <tr><td>{{ r.region|title }}</td><td class="num">{{ r.risky }}</td><td class="num">{{ r.households }}</td><td class="num">{{ "{:.0%}".format(r.rate) }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+  {% endif %}
 </article>
 {% endblock %}
 
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"
-        integrity="sha384-9MhbyIRcBVQiiC7FSd7T38oJNj2Zh+EfxS7/vjhBi4OOT78NlHSnzM31EZRWR1LZ"
+        integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-  const byYear  = {{ by_year|tojson }};
-  const byDept  = {{ by_dept|tojson }};
-  const byMonth = {{ by_month|tojson }};
+  window.DASH = {{ {"trend": trend, "demo": demo, "brand": brand, "churn": churn, "region": filters.region}|tojson }};
 </script>
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}

@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "product_num": 277874,
+      "label": "DRY GOODS",
+      "reason": "Previously purchased MEAT - CHICKEN. Historical category rule: confidence 38.2%, lift 2.39. Product chosen by category popularity."
+    },
+    {
+      "product_num": 5107299,
+      "label": "MEAT - BEEF",
+      "reason": "Previously purchased MEAT - CHICKEN. Historical category rule: confidence 26.9%, lift 2.26. Product chosen by category popularity."
+    },
+    {
+      "product_num": 102660,
+      "label": "MEAT - OTHER",
+      "reason": "Previously purchased MEAT - CHICKEN. Historical category rule: confidence 26.2%, lift 2.25. Product chosen by category popularity."
+    },
+    {
+      "product_num": 72528,
+      "label": "INTERNATIONAL FOOD",
+      "reason": "Previously purchased MEAT - CHICKEN. Historical category rule: confidence 24.0%, lift 2.19. Product chosen by category popularity."
+    },
+    {
+      "product_num": 90475,
+      "label": "CANNED GOODS",
+      "reason": "Previously purchased MEAT - CHICKEN. Historical category rule: confidence 31.6%, lift 2.10. Product chosen by category popularity."
+    },
+    {
+      "product_num": 94343,
+      "label": "PERSONAL CARE",
+      "reason": "Previously purchased HOUSEHOLD. Historical category rule: confidence 32.3%, lift 2.09. Product chosen by category popularity."
+    }
+  ],
+  "method": "Commodity association rules",
+  "data_period": "Selected Aug-Dec windows, 2018 and 2019",
+  "note": "Retrospective suggestions; future purchase accuracy has not been evaluated."
+}

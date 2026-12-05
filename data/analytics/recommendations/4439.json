@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "product_num": 102741,
+      "label": "MEAT - SAUSAGE",
+      "reason": "Previously purchased MEAT - OTHER. Historical category rule: confidence 22.4%, lift 3.21. Product chosen by category popularity."
+    },
+    {
+      "product_num": 277874,
+      "label": "DRY GOODS",
+      "reason": "Previously purchased CANNED GOODS. Historical category rule: confidence 44.9%, lift 2.81. Product chosen by category popularity."
+    },
+    {
+      "product_num": 5107299,
+      "label": "MEAT - BEEF",
+      "reason": "Previously purchased MEAT - OTHER. Historical category rule: confidence 31.1%, lift 2.61. Product chosen by category popularity."
+    },
+    {
+      "product_num": 74266,
+      "label": "MEAT - CHICKEN",
+      "reason": "Previously purchased MEAT - OTHER. Historical category rule: confidence 27.6%, lift 2.25. Product chosen by category popularity."
+    },
+    {
+      "product_num": 6583,
+      "label": "IN STORE FOOD SERVICE",
+      "reason": "Previously purchased DELI. Historical category rule: confidence 22.1%, lift 1.85. Product chosen by category popularity."
+    }
+  ],
+  "method": "Commodity association rules",
+  "data_period": "Selected Aug-Dec windows, 2018 and 2019",
+  "note": "Retrospective suggestions; future purchase accuracy has not been evaluated."
+}

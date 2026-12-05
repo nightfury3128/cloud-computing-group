@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "product_num": 5290802,
+      "label": "DELI",
+      "reason": "Previously purchased BAKERY. Historical category rule: confidence 25.2%, lift 2.13. Product chosen by category popularity."
+    },
+    {
+      "product_num": 102660,
+      "label": "MEAT - OTHER",
+      "reason": "Previously purchased BAKERY. Historical category rule: confidence 22.9%, lift 1.97. Product chosen by category popularity."
+    },
+    {
+      "product_num": 5107299,
+      "label": "MEAT - BEEF",
+      "reason": "Previously purchased BAKERY. Historical category rule: confidence 22.3%, lift 1.87. Product chosen by category popularity."
+    },
+    {
+      "product_num": 90475,
+      "label": "CANNED GOODS",
+      "reason": "Previously purchased BAKERY. Historical category rule: confidence 27.0%, lift 1.79. Product chosen by category popularity."
+    },
+    {
+      "product_num": 277874,
+      "label": "DRY GOODS",
+      "reason": "Previously purchased BAKERY. Historical category rule: confidence 28.6%, lift 1.79. Product chosen by category popularity."
+    },
+    {
+      "product_num": 94343,
+      "label": "PERSONAL CARE",
+      "reason": "Previously purchased BEVERAGE - WATER. Historical category rule: confidence 24.2%, lift 1.56. Product chosen by category popularity."
+    }
+  ],
+  "method": "Commodity association rules",
+  "data_period": "Selected Aug-Dec windows, 2018 and 2019",
+  "note": "Retrospective suggestions; future purchase accuracy has not been evaluated."
+}

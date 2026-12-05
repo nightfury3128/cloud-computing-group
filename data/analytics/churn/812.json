@@ -1,0 +1,15 @@
+{
+  "score": 1.0,
+  "label": "lost",
+  "as_of": "2019-12-31",
+  "model": "rule-based-churn-v1",
+  "features": {
+    "windows_active": 5,
+    "last_active_window": 5,
+    "windows_since_last": 5,
+    "active_windows_this_year": 0,
+    "active_windows_last_year": 5,
+    "spend_this_year": 0.0,
+    "spend_last_year": 323.4
+  }
+}

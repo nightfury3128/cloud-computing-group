@@ -1,10 +1,11 @@
-"""Home dashboard."""
+"""Home dashboard: filtered KPIs, spending trends, demographics, brand preference
+and churn KPIs (Requirement 6). Queries live in services/dashboard.py."""
 
 from __future__ import annotations
 
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request
 
-from ..services import households as hh
+from ..services import dashboard as dash
 from .auth import login_required
 
 bp = Blueprint("dashboard", __name__)
@@ -13,14 +14,14 @@ bp = Blueprint("dashboard", __name__)
 @bp.route("/dashboard", methods=("GET",))
 @login_required
 def home():
-    totals = hh.dashboard_totals()
-    by_year = hh.spend_by_year()
-    by_dept = hh.spend_by_department(top=10)
-    by_month = hh.spend_by_month()
+    options = dash.filter_options()
+    filters, rejected = dash.parse_filters(request.args, options)
+    data = dash.build(filters)
     return render_template(
         "dashboard.html",
-        totals=totals,
-        by_year=by_year,
-        by_dept=by_dept,
-        by_month=by_month,
+        options=options,
+        filters=filters,
+        rejected=rejected,
+        active=any(filters.values()),
+        **data,
     )

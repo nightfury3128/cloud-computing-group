@@ -111,6 +111,49 @@ equivalent products are available and that customers are willing to
 switch. Package sizes, quality, availability, and customer preferences
 were not matched. Returns and nonpositive purchases were excluded.
 
+## Holiday Data and Demand Forecasting
+
+We combined retail transactions with Thanksgiving and Christmas
+dates from the U.S. Office of Personnel Management's 2018 and 2019
+holiday schedules. This was our single external data source.
+
+We selected GROCERY STAPLE because it appeared in the most distinct
+2018 baskets. Daily positive purchased units were used as a proxy
+for demand. Holiday features identified dates within three calendar
+days before or after Thanksgiving or Christmas.
+
+We trained the models on 34 observed dates in the selected 2018
+windows and evaluated them on 34 observed dates in the selected
+2019 windows. Dates without any retail records were excluded
+rather than assumed to have zero demand.
+
+The training-mean baseline achieved a test MAE of 94.68 units.
+A model using month and weekday reduced MAE to 81.85 units.
+Adding holiday features reduced it slightly further to 81.35 units.
+RMSE changed from 100.56 to 100.41 units. The holiday features
+therefore provided only a small improvement in this experiment.
+
+Average purchases were lower near the selected holidays in both
+years. In 2018, the averages were 344.20 units near holidays and
+406.38 units on other observed dates. In 2019, they were 392.89
+and 421.52 units, respectively.
+
+These descriptive differences do not establish that holidays caused
+lower purchases. The groups contain different dates and weekdays,
+and the sample is small. The selected windows also omit much of
+the pre-holiday shopping period.
+
+The analysis demonstrates how external calendar information can
+support inventory planning. However, this model needs more history
+and validation before being used for operational decisions.
+Purchased units may also combine different package sizes, and
+recorded sales do not capture unmet demand.
+
+![Holiday demand predictions](figures/holiday_forecast.png)
+
+![Purchasing near holidays](figures/holiday_purchase_comparison.png)
+
+
 ## References
 U.S. Office of Personnel Management. (n.d.). Federal holidays:
 2018 and 2019 holiday schedules.

@@ -91,9 +91,9 @@
   </article>
   <article class="card">
     <header><h2>Basket recommendations</h2></header>
-    {% if recs and recs.items %}
+    {% if recs and recs['items'] %}
     <ol class="rec-list">
-      {% for item in recs.items[:6] %}
+      {% for item in recs['items'][:6] %}
       <li>
         <div class="mono">#{{ item.product_num }}</div>
         <div>{{ item.label or "" }}</div>
